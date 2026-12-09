@@ -1,0 +1,18 @@
+name: CI - Ingest Unit
+on:
+  pull_request:
+    paths: ["units/ingest/**", ".github/workflows/ci-ingest.yml"]
+  push:
+    branches: [master]
+    paths: ["units/ingest/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "units/ingest[dev]"
+      - run: pytest units/ingest/tests -v
